@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
 using System.IO;
+using Newtonsoft.Json;
+
 
 public class QuizDataManager : MonoBehaviour
 {
@@ -15,7 +17,7 @@ public class QuizDataManager : MonoBehaviour
     public QuestionDictionary possibleQuestions;
     public bool correctQuiz=false;
     private string pathToNames = Application.dataPath+"\\Data\\namesLower.txt";
-    public List<pkm> pkmDatabase = new List<pkm>();
+    public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
     // Start is called before the first frame update
     IEnumerator Start()
     {
@@ -44,7 +46,25 @@ public class QuizDataManager : MonoBehaviour
         //     Debug.Log(pokeApiRequester.Instance.answer);
         // }
     }
-    private IEnumerator BuildDB()
+    void SearchEvolution(ChainLink chain, pkmToSave pokemon)
+    {
+        if (chain != null)
+        {
+            if (chain.evolves_to != null && chain.evolves_to.Count > 0)
+            {
+
+                pokemon.evos.Add(chain.evolves_to[0].species.name);// Access details of the evolution
+                if (chain.evolves_to[0].is_baby)
+                {
+                    pokemon.isBaby = true;
+                }
+                                                          // Recursively search deeper
+                SearchEvolution(chain.evolves_to[0], pokemon);
+                
+            }
+        }
+    }
+        private IEnumerator BuildDB()
     {
         if (File.Exists(pathToNames))
         {
@@ -57,19 +77,24 @@ public class QuizDataManager : MonoBehaviour
                 while ((line = reader.ReadLine()) != null)
                 {
                     yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon-species/" +line));
-                    pkm pkmObject= new pkm();
-                    Root2 jsonObject = JsonUtility.FromJson<Root2>(pokeApiRequester.Instance.answer);
+                    pkmToSave pkmObject = new pkmToSave();
+                    PokemonSpecies jsonObject = JsonUtility.FromJson<PokemonSpecies>(pokeApiRequester.Instance.answer);
                     foreach (var item in jsonObject.varieties)
                     {
                         yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon/" + item.pokemon.name));
-                        pkmObject = JsonUtility.FromJson<pkm>(pokeApiRequester.Instance.answer);
-                        pkmObject.specie = jsonObject;
-                        yield return StartCoroutine(pokeApiRequester.Instance.GetRequestFulluri(jsonObject.evolution_chain.url));
-                        chainData chaindat= JsonUtility.FromJson<chainData>(pokeApiRequester.Instance.answer);
-                        foreach (var item1 in chaindat.chain.evolves_to)
+                        pkm pkm = JsonUtility.FromJson<pkm>(pokeApiRequester.Instance.answer);
+                        pkmObject.region = jsonObject.generation.name;
+                        pkmObject.name = pkm.name;
+                        pkmObject.id = pkm.id;
+                        pkmObject.sprites=pkm.sprites.front_default;
+                        foreach (var type in pkm.types)
                         {
-                            pkmObject.evos.Add(item1.species.name);
+                            pkmObject.types.Add(type.type.name);
                         }
+                        yield return StartCoroutine(pokeApiRequester.Instance.GetRequestFulluri(jsonObject.evolution_chain.url));
+                        chainData chaindat= JsonConvert.DeserializeObject<chainData>(pokeApiRequester.Instance.answer);
+                        pkmObject.evos.Add(chaindat.chain.species.name);
+                        SearchEvolution(chaindat.chain, pkmObject);
                         pkmDatabase.Add(pkmObject);
 
                     }
@@ -214,8 +239,26 @@ public class pkm
     public string name;
     public Spritez sprites;
     public List<Typewrap> types;
-    public Root2 specie;
+    public PokemonSpecies specie;
     public List<string> evos;
+}
+[System.Serializable]
+
+public class pkmToSave
+{
+
+
+    public int id;
+    public string name;
+    public string sprites;
+    public List<string> types=new List<string>();
+
+    public string region;
+    public bool mythical;
+    public bool leggendary;
+
+    public List<string> evos= new List<string>();
+    public bool isBaby;
 }
 
 
@@ -243,7 +286,7 @@ public class Typewrap
 }
 [System.Serializable]
 
-public class Root2
+public class PokemonSpecies
 {
     public string name;
     public generation generation;
@@ -252,6 +295,12 @@ public class Root2
     public List<varitieswrapper> varieties;
     public chain evolution_chain;
 
+}
+[System.Serializable]
+public class SpeciesReference
+{
+    public string name; // Add necessary properties from Species if required
+    public string url; // URL to fetch Species details
 }
 [System.Serializable]
 
@@ -264,17 +313,34 @@ public class chain
 
 public class chainData
 {
-    public string id;
+    public int id;
     public  ChainLink chain;
+}
+[System.Serializable]
+public class EvolutionData
+{
+    public int gender;
+    public int min_level;
+    public int min_happiness;
+    public int min_beauty;
+    public int min_affection;
+    public bool needs_overworld_rain;
+    public int relative_physical_stats;
+    public string time_of_day;
+    public bool turn_upside_down;
+
+
+
 }
 [System.Serializable]
 
 public class ChainLink
 {
     public bool is_baby;
-    public Root2 species;
+    public SpeciesReference species;
     public List<ChainLink> evolves_to;
 }
+
 [System.Serializable]
 
 public class varitieswrapper

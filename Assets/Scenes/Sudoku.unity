@@ -1979,6 +1979,7 @@ MonoBehaviour:
   - {fileID: 2105550873}
   possibleQuestions: {fileID: 11400000, guid: c9a8c6cf566746542acae0ff2850ab15, type: 2}
   correctQuiz: 0
+  pkmDatabase: []
 --- !u!114 &961598425
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -30,4 +30,28 @@ public class pokeApiRequester : Singleton<pokeApiRequester>
             }
         }
     }
+    public IEnumerator GetRequestFulluri(string uri)
+    {
+        using (UnityWebRequest webRequest = UnityWebRequest.Get(uri))
+        {
+            // Request and wait for the desired page.
+            yield return webRequest.SendWebRequest();
+
+            string[] pages = uri.Split('/');
+            int page = pages.Length - 1;
+            switch (webRequest.result)
+            {
+                case UnityWebRequest.Result.ConnectionError:
+                case UnityWebRequest.Result.DataProcessingError:
+                    answer = webRequest.error;
+                    break;
+                case UnityWebRequest.Result.ProtocolError:
+                    answer = webRequest.error;
+                    break;
+                case UnityWebRequest.Result.Success:
+                    answer = webRequest.downloadHandler.text;
+                    break;
+            }
+        }
+    }
 }

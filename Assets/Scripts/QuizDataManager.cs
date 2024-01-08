@@ -17,6 +17,7 @@ public class QuizDataManager : MonoBehaviour
     public QuestionDictionary possibleQuestions;
     public bool correctQuiz=false;
     private string pathToNames = Application.dataPath+"\\Data\\namesLower.txt";
+    private string pathToDB = Application.dataPath+"\\Data\\pkmns.json";
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
     // Start is called before the first frame update
     IEnumerator Start()
@@ -50,21 +51,34 @@ public class QuizDataManager : MonoBehaviour
     {
         if (chain != null)
         {
+            if (chain.evolution_details.Count > 0)
+            {
+                pokemon.trigger.Add(chain.evolution_details[0].trigger.name);
+            }
             if (chain.evolves_to != null && chain.evolves_to.Count > 0)
             {
 
                 pokemon.evos.Add(chain.evolves_to[0].species.name);// Access details of the evolution
-                if (chain.evolves_to[0].is_baby)
-                {
-                    pokemon.isBaby = true;
-                }
-                                                          // Recursively search deeper
+              
+                // Recursively search deeper
                 SearchEvolution(chain.evolves_to[0], pokemon);
                 
             }
         }
     }
-        private IEnumerator BuildDB()
+    private void SavePkmnsToJson(List<pkmToSave> pkmDatabase)
+    {
+        pathToDB = Application.dataPath + "\\Data\\pkmns.json";
+
+        // Serialize the pkmDatabase list to JSON format
+        string jsonData = JsonUtility.ToJson(new SerializablePkmDatabase { PkmDatabase = pkmDatabase });
+
+        // Write the JSON data to the specified file
+        File.WriteAllText(pathToDB, jsonData);
+
+        Debug.Log("Pokemons data saved to: " + pathToDB);
+    }
+    private IEnumerator BuildDB()
     {
         if (File.Exists(pathToNames))
         {
@@ -77,13 +91,16 @@ public class QuizDataManager : MonoBehaviour
                 while ((line = reader.ReadLine()) != null)
                 {
                     yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon-species/" +line));
-                    pkmToSave pkmObject = new pkmToSave();
                     PokemonSpecies jsonObject = JsonUtility.FromJson<PokemonSpecies>(pokeApiRequester.Instance.answer);
                     foreach (var item in jsonObject.varieties)
                     {
+                        pkmToSave pkmObject = new pkmToSave();
                         yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon/" + item.pokemon.name));
                         pkm pkm = JsonUtility.FromJson<pkm>(pokeApiRequester.Instance.answer);
                         pkmObject.region = jsonObject.generation.name;
+                        pkmObject.isBaby = jsonObject.is_baby;
+                        pkmObject.leggendary = jsonObject.is_legendary;
+                        pkmObject.mythical = jsonObject.is_mythical;
                         pkmObject.name = pkm.name;
                         pkmObject.id = pkm.id;
                         pkmObject.sprites=pkm.sprites.front_default;
@@ -100,7 +117,9 @@ public class QuizDataManager : MonoBehaviour
                     }
                     // Process the line here (for example, print it)
                 }
+
             }
+            SavePkmnsToJson(pkmDatabase);
         }
 
     }
@@ -241,6 +260,7 @@ public class pkm
     public List<Typewrap> types;
     public PokemonSpecies specie;
     public List<string> evos;
+
 }
 [System.Serializable]
 
@@ -259,6 +279,8 @@ public class pkmToSave
 
     public List<string> evos= new List<string>();
     public bool isBaby;
+    public List<string> trigger=new List<string>();
+
 }
 
 
@@ -292,6 +314,7 @@ public class PokemonSpecies
     public generation generation;
     public bool is_legendary;
     public bool is_mythical;
+    public bool is_baby;
     public List<varitieswrapper> varieties;
     public chain evolution_chain;
 
@@ -339,6 +362,7 @@ public class ChainLink
     public bool is_baby;
     public SpeciesReference species;
     public List<ChainLink> evolves_to;
+    public List<EvolutionDetail> evolution_details;
 }
 
 [System.Serializable]
@@ -361,4 +385,23 @@ public class generation
 {
     public string name;
     public string url;
+}
+
+[System.Serializable]
+
+public class EvolutionTrigger
+{
+    public string name;
+    public string url;
+}
+[System.Serializable]
+
+public class EvolutionDetail
+{
+    public EvolutionTrigger trigger;
+}
+[System.Serializable]
+public class SerializablePkmDatabase
+{
+    public List<pkmToSave> PkmDatabase;
 }

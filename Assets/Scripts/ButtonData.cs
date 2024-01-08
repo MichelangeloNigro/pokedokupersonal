@@ -1,14 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class ButtonData : MonoBehaviour
 {
+    public GameObject InputPanel;
+    public GameObject hint;
+    const int buttonPopupOff = -2000;
+    const int buttonPopupOn = 700;
     public int column;
     public int row;
     public GameObject input1;
     public GameObject input2;
     public List <string> answers= new List<string>();
+    public string hintTxt;
     void Start()
     {
         
@@ -18,5 +24,11 @@ public class ButtonData : MonoBehaviour
     void Update()
     {
         
+    }
+    public void ButtonClick()
+    {
+        InputPanel.transform.position = new Vector3(InputPanel.transform.position.x,buttonPopupOn ,InputPanel.transform.position.z);
+        hint.GetComponent<TMP_Text>().text = hintTxt;
+
     }
 }

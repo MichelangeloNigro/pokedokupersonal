@@ -13,6 +13,8 @@ public class QuizDataManager : MonoBehaviour
     public List<ButtonData> buttons = new List<ButtonData>();
     public List<GameObject> inputs = new List<GameObject>();
     private List<int> extracted = new List<int>();
+    public GameObject pokemonRow;
+    public GameObject contentList;
 
     public QuestionDictionary possibleQuestions;
     public bool correctQuiz=false;
@@ -22,18 +24,19 @@ public class QuizDataManager : MonoBehaviour
     // Start is called before the first frame update
     IEnumerator Start()
     {
-        yield return BuildDB();
-        //float secs = 0;
-        //while (correctQuiz != true)
-        //{
-        //    secs += Time.deltaTime;
-        //    if (secs > 90)
-        //    {
-        //        break;
-        //    }
-        //    randomInputs();
-        //   yield return StartCoroutine(GetPokemonCorrectList());
-        //}
+        LoadPkmnsFromJson();
+        //yield return BuildDB();
+        float secs = 0;
+        while (correctQuiz != true)
+        {
+            secs += Time.deltaTime;
+            if (secs > 90)
+            {
+                break;
+            }
+            randomInputs();
+            yield return StartCoroutine(GetPokemonCorrectList());
+        }
     }
 
     // Update is called once per frame
@@ -64,6 +67,62 @@ public class QuizDataManager : MonoBehaviour
                 SearchEvolution(chain.evolves_to[0], pokemon);
                 
             }
+        }
+    }
+    private string CapitalizeFirstLetter(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return text;
+
+        // Convert the first character to uppercase and append the rest of the string
+        return char.ToUpper(text[0]) + text.Substring(1);
+    }
+    public void drawList(string txt) {
+        foreach (Transform child in contentList.transform)
+        {
+            Destroy(child.gameObject);
+            // If you want immediate destruction, use DestroyImmediate(child.gameObject) instead
+        }
+        foreach (var pokemon in pkmDatabase)
+        {
+            if (pokemon.name.Contains(txt))
+            {
+                GameObject newPokemonObject = Instantiate(pokemonRow, contentList.transform);
+                TMP_Text textComponent = newPokemonObject.GetComponentInChildren<TMP_Text>();
+
+                // Capitalize the first letter of the Pokemon name
+                string capitalizedPokemonName = CapitalizeFirstLetter(pokemon.name);
+
+                // Set the modified text to the TMP_Text component
+                textComponent.text = capitalizedPokemonName;
+            }
+        }
+    
+    }
+
+    private void LoadPkmnsFromJson()
+    {
+        pathToDB = Application.dataPath + "\\Data\\pkmns.json";
+
+        if (File.Exists(pathToDB))
+        {
+            string jsonData = File.ReadAllText(pathToDB);
+
+            // Deserialize the JSON data into the SerializablePkmDatabase object
+            SerializablePkmDatabase serializableDatabase = JsonUtility.FromJson<SerializablePkmDatabase>(jsonData);
+
+            // Access the pkmDatabase list from the SerializablePkmDatabase object
+            pkmDatabase = serializableDatabase.PkmDatabase;
+
+            // Process the loadedPkmDatabase as needed
+            // (e.g., assign it to a variable, use it in your application)
+            // Example: pkmDatabase = loadedPkmDatabase;
+
+            Debug.Log("Pokemons data loaded from: " + pathToDB);
+        }
+        else
+        {
+            Debug.LogWarning("Pokemons data file does not exist at: " + pathToDB);
         }
     }
     private void SavePkmnsToJson(List<pkmToSave> pkmDatabase)
@@ -135,19 +194,19 @@ public class QuizDataManager : MonoBehaviour
                 do
                 {
                     tmp = Random.Range(0, possibleQuestions.TypeId.Count);
+                    var randomKvp = possibleQuestions.TypeId.ElementAt(tmp);
+                    string name = randomKvp.Value;
                     if (!extracted.Contains(tmp))
                     {
                         extracted.Add(tmp);
-                        foreach (var kvp in possibleQuestions.TypeId)
-                        {
-                            if (kvp.Value == tmp.ToString())
-                            {
+                      
+                           
                                 Image src = item.GetComponentInChildren<Image>(true);
-                                src.sprite = kvp.Key;
+                                src.sprite = randomKvp.Key;
                                 validTmpFound = true;
                                 break; // Exit the loop once a match is found
-                            }
-                        }
+                            
+                        
                     }
                 } while (!validTmpFound);
             }
@@ -173,10 +232,11 @@ public class QuizDataManager : MonoBehaviour
             string typeName="";
             List<string> firstanswers = new List<string>();
             List<string> secondanswers = new List<string>();
+            var img1 = item.input1.GetComponentInChildren<Image>(true);
             if (!item.input1.GetComponent<TMP_Text>().enabled)
             {
-                var img = item.input1.GetComponentInChildren<Image>(true);
-               yield return StartCoroutine(FindAnswersCoroutine("type/" + possibleQuestions.TypeId[img.sprite], (jsonAnswer) =>
+                
+               yield return StartCoroutine(FindAnswersCoroutine("type/" + possibleQuestions.TypeId[img1.sprite], (jsonAnswer) =>
                 {
                     Root jsonObject = JsonUtility.FromJson<Root>(jsonAnswer);
                      typeName = jsonObject.name;
@@ -200,6 +260,7 @@ public class QuizDataManager : MonoBehaviour
                         secondanswers.Add(pokemon.pokemon.name);
                     }
                 }));
+                item.hintTxt = "Pokemon: " + possibleQuestions.TypeId[img1.sprite].ToString() + " / " + possibleQuestions.TypeId[img.sprite].ToString();
             }
             else { }
 

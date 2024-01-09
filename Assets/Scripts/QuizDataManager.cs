@@ -19,27 +19,33 @@ public class QuizDataManager : MonoBehaviour
 
     public QuestionDictionary possibleQuestions;
     public bool correctQuiz=false;
-    private string pathToNames = Application.dataPath+"\\Data\\namesLower.txt";
-    private string pathToDB = Application.dataPath+"\\Data\\pkmns.json";
+    private string pathToNames = System.IO.Directory.GetCurrentDirectory() +"\\Assets\\Data\\namesLower.txt";
+    private string pathToDB = System.IO.Directory.GetCurrentDirectory() +"\\Assets\\Data\\pkmns.json";
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
+    public DatabaseScriptable pokedex;
     // Start is called before the first frame update
     void Start()
     {
-        LoadPkmnsFromJson();
-        //yield return BuildDB();
-       float secs = 0;
+        //LoadPkmnsFromJson();
+        linkImg();
+        //foreach(var pkm in pkmDatabase)
+        //{
+        //    yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites,pkm.name));
+        //}
+        //  //yield return BuildDB();
+        float secs = 0;
         while (correctQuiz != true)
         {
             secs += Time.deltaTime;
             if (secs > 90)
-           {
-               break;
-           }
-        randomInputs();
-        GetPokemonCorrectList();
-        //    yield return StartCoroutine(GetPokemonCorrectList());
+            {
+                break;
+            }
+            randomInputs();
+            GetPokemonCorrectList();
+            //    yield return StartCoroutine(GetPokemonCorrectList());
         }
-      //  yield return populateTypeScriptable();
+        //  yield return populateTypeScriptable();
     }
 
     // Update is called once per frame
@@ -52,6 +58,22 @@ public class QuizDataManager : MonoBehaviour
         //     findAnswers("type/" + tmp);
         //     Debug.Log(pokeApiRequester.Instance.answer);
         // }
+    }
+    public void linkImg()
+    {
+        foreach (var item in pokedex.Pokedex)
+        {
+            if (File.Exists(System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Sprites\\Pokemons\\" + item.name + ".png"))
+            {
+                Sprite sprite;
+                Texture2D texture = new Texture2D(1, 1);
+                byte[] fileData = File.ReadAllBytes(System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Sprites\\Pokemons\\" + item.name + ".png");
+                texture.LoadImage(fileData);
+                sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), Vector2.one * 0.5f);
+                // Assign the sprite to the Image component
+                item.img = sprite;
+            }
+        }
     }
     void SearchEvolution(ChainLink chain, pkmToSave pokemon)
     {
@@ -86,12 +108,16 @@ public class QuizDataManager : MonoBehaviour
             Destroy(child.gameObject);
             // If you want immediate destruction, use DestroyImmediate(child.gameObject) instead
         }
-        foreach (var pokemon in pkmDatabase)
+        foreach (var pokemon in pokedex.Pokedex)
         {
             if (pokemon.name.Contains(txt))
             {
                 GameObject newPokemonObject = Instantiate(pokemonRow, contentList.transform);
                 TMP_Text textComponent = newPokemonObject.GetComponentInChildren<TMP_Text>();
+                Image img = newPokemonObject.GetComponentInChildren<Image>();
+
+
+                img.sprite = pokemon.img;
 
                 // Capitalize the first letter of the Pokemon name
                 string capitalizedPokemonName = CapitalizeFirstLetter(pokemon.name);
@@ -105,8 +131,6 @@ public class QuizDataManager : MonoBehaviour
 
     private void LoadPkmnsFromJson()
     {
-        pathToDB = Application.dataPath + "\\Data\\pkmns.json";
-
         if (File.Exists(pathToDB))
         {
             string jsonData = File.ReadAllText(pathToDB);
@@ -122,6 +146,7 @@ public class QuizDataManager : MonoBehaviour
             // Example: pkmDatabase = loadedPkmDatabase;
 
             Debug.Log("Pokemons data loaded from: " + pathToDB);
+            pokedex.Pokedex.AddRange(pkmDatabase);
         }
         else
         {
@@ -364,6 +389,8 @@ public class pkmToSave
     public List<string> evos= new List<string>();
     public bool isBaby;
     public List<string> trigger=new List<string>();
+
+    public Sprite img;
 
 }
 

@@ -14,7 +14,7 @@ public class UIManager : Singleton<UIManager>
 
     public void turnOffUi()
     {
-        guessUi.transform.position=new Vector3 (guessUi.transform.position.x, -6000,guessUi.transform.position.z);
+        guessUi.SetActive(false);
     }
 
     public void changeLife()

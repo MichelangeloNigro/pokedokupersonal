@@ -14,5 +14,9 @@ public class MainMenuButtons : MonoBehaviour
 
         SceneManager.LoadScene("sudoku");
     }
-  
+    public void exit()
+    {
+        Application.Quit();
+    }
+
 }

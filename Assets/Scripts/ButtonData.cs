@@ -7,8 +7,6 @@ public class ButtonData : MonoBehaviour
 {
     public GameObject InputPanel;
     public GameObject hint;
-    const int buttonPopupOff = -6000;
-    const int buttonPopupOn = 1660;
     public int column;
     public int row;
     public GameObject input1;
@@ -27,7 +25,7 @@ public class ButtonData : MonoBehaviour
     }
     public void ButtonClick()
     {
-        InputPanel.transform.position = new Vector3(InputPanel.transform.position.x,buttonPopupOn ,InputPanel.transform.position.z);
+        InputPanel.SetActive(true);
         hint.GetComponent<TMP_Text>().text = hintTxt;
         ButtonGuess.button = this;
 

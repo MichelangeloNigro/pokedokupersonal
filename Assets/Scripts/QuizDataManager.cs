@@ -15,6 +15,7 @@ public class QuizDataManager : MonoBehaviour
     private List<int> extracted = new List<int>();
     public GameObject pokemonRow;
     public GameObject contentList;
+    public List<TypeScriptableObject> typeScriptable=new List<TypeScriptableObject>();
 
     public QuestionDictionary possibleQuestions;
     public bool correctQuiz=false;
@@ -22,21 +23,23 @@ public class QuizDataManager : MonoBehaviour
     private string pathToDB = Application.dataPath+"\\Data\\pkmns.json";
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
     // Start is called before the first frame update
-    IEnumerator Start()
+    void Start()
     {
         LoadPkmnsFromJson();
         //yield return BuildDB();
-        float secs = 0;
+       float secs = 0;
         while (correctQuiz != true)
         {
             secs += Time.deltaTime;
             if (secs > 90)
-            {
-                break;
-            }
-            randomInputs();
-            yield return StartCoroutine(GetPokemonCorrectList());
+           {
+               break;
+           }
+        randomInputs();
+        GetPokemonCorrectList();
+        //    yield return StartCoroutine(GetPokemonCorrectList());
         }
+      //  yield return populateTypeScriptable();
     }
 
     // Update is called once per frame
@@ -223,43 +226,64 @@ public class QuizDataManager : MonoBehaviour
         yield return StartCoroutine( pokeApiRequester.Instance.GetRequest(query));
         callback?.Invoke(pokeApiRequester.Instance.answer);
     }
-
-    private IEnumerator GetPokemonCorrectList()
+    private IEnumerator populateTypeScriptable()
+    {
+        foreach (var kvp in possibleQuestions.TypeId)
+        {
+            
+            yield return StartCoroutine(FindAnswersCoroutine("type/" + kvp.Value, (jsonAnswer) =>
+            {
+                foreach (var obj in typeScriptable)
+                {
+                    if (obj.typeName == kvp.Value)
+                    {
+                        obj.pokemons.Clear();
+                        Root jsonObject = JsonUtility.FromJson<Root>(jsonAnswer);
+                        foreach (pokemonwrapper pokemon in jsonObject.pokemon)
+                        {
+                            obj.pokemons.Add(pokemon.pokemon.name);
+                        }
+                        break;
+                    }
+                }
+               
+            }));
+        }
+    }
+    private void GetPokemonCorrectList()
     {
         foreach (var item in buttons)
         {
-            string typeName2="";
-            string typeName="";
+           
             List<string> firstanswers = new List<string>();
             List<string> secondanswers = new List<string>();
             var img1 = item.input1.GetComponentInChildren<Image>(true);
             if (!item.input1.GetComponent<TMP_Text>().enabled)
             {
-                
-               yield return StartCoroutine(FindAnswersCoroutine("type/" + possibleQuestions.TypeId[img1.sprite], (jsonAnswer) =>
+                foreach(var type in typeScriptable)
                 {
-                    Root jsonObject = JsonUtility.FromJson<Root>(jsonAnswer);
-                     typeName = jsonObject.name;
-                    foreach (pokemonwrapper pokemon in jsonObject.pokemon)
+                    if (type.typeName== possibleQuestions.TypeId[img1.sprite])
                     {
-                        firstanswers.Add(pokemon.pokemon.name);
+                        firstanswers.AddRange(type.pokemons);
+                        break;
+
                     }
-                }));
+                }
             }
             else { }
 
             if (!item.input2.GetComponent<TMP_Text>().enabled)
             {
                 var img = item.input2.GetComponentInChildren<Image>(true);
-                yield return StartCoroutine(FindAnswersCoroutine("type/" + possibleQuestions.TypeId[img.sprite], (jsonAnswer) =>
+
+                foreach (var type in typeScriptable)
                 {
-                    Root jsonObject = JsonUtility.FromJson<Root>(jsonAnswer);
-                     typeName2 = jsonObject.name;
-                    foreach (pokemonwrapper pokemon in jsonObject.pokemon)
+                    if (type.typeName == possibleQuestions.TypeId[img.sprite])
                     {
-                        secondanswers.Add(pokemon.pokemon.name);
+                        secondanswers.AddRange(type.pokemons);
+                        break;
                     }
-                }));
+                }
                 item.hintTxt = "Pokemon: " + possibleQuestions.TypeId[img1.sprite].ToString() + " / " + possibleQuestions.TypeId[img.sprite].ToString();
             }
             else { }
@@ -268,7 +292,6 @@ public class QuizDataManager : MonoBehaviour
             if (item.answers.Count == 0)
             {
                 correctQuiz = false;
-                Debug.Log("rerolling, impossible match: "+ typeName+ " "+ typeName2);
                 break;
             }
             correctQuiz = true;

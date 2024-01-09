@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9388a2d10acde744aced109bb63c37e, type: 3}
+  m_Name: Type_Steel
+  m_EditorClassIdentifier: 
+  typeName: steel
+  pokemons:
+  - magnemite
+  - magneton
+  - forretress
+  - steelix
+  - scizor
+  - skarmory
+  - mawile
+  - aron
+  - lairon
+  - aggron
+  - beldum
+  - metang
+  - metagross
+  - registeel
+  - jirachi
+  - empoleon
+  - shieldon
+  - bastiodon
+  - bronzor
+  - bronzong
+  - lucario
+  - magnezone
+  - probopass
+  - dialga
+  - heatran
+  - excadrill
+  - escavalier
+  - ferroseed
+  - ferrothorn
+  - klink
+  - klang
+  - klinklang
+  - pawniard
+  - bisharp
+  - durant
+  - cobalion
+  - genesect
+  - honedge
+  - doublade
+  - aegislash-shield
+  - klefki
+  - togedemaru
+  - solgaleo
+  - celesteela
+  - kartana
+  - magearna
+  - stakataka
+  - meltan
+  - melmetal
+  - corviknight
+  - perrserker
+  - cufant
+  - copperajah
+  - duraludon
+  - tinkatink
+  - tinkatuff
+  - tinkaton
+  - varoom
+  - revavroom
+  - orthworm
+  - kingambit
+  - iron-treads
+  - gholdengo
+  - archaludon
+  - iron-crown
+  - wormadam-trash
+  - aegislash-blade
+  - scizor-mega
+  - mawile-mega
+  - aggron-mega
+  - lucario-mega
+  - steelix-mega
+  - metagross-mega
+  - sandshrew-alola
+  - sandslash-alola
+  - diglett-alola
+  - dugtrio-alola
+  - magearna-original
+  - togedemaru-totem
+  - necrozma-dusk
+  - meowth-galar
+  - stunfisk-galar
+  - zacian-crowned
+  - zamazenta-crowned
+  - melmetal-gmax
+  - corviknight-gmax
+  - copperajah-gmax
+  - duraludon-gmax
+  - sliggoo-hisui
+  - goodra-hisui
+  - dialga-origin

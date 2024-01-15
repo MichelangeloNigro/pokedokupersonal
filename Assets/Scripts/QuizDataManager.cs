@@ -22,12 +22,12 @@ public class QuizDataManager : MonoBehaviour
     private string pathToNames = System.IO.Directory.GetCurrentDirectory() +"\\Assets\\Data\\namesLower.txt";
     private string pathToDB = System.IO.Directory.GetCurrentDirectory() +"\\Assets\\Data\\pkmns.json";
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
-    public DatabaseScriptable pokedex;
+    public  DatabaseScriptable pokedex;
     // Start is called before the first frame update
     void Start()
     {
         //LoadPkmnsFromJson();
-        linkImg();
+        //linkImg();
         //foreach(var pkm in pkmDatabase)
         //{
         //    yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites,pkm.name));
@@ -94,10 +94,11 @@ public class QuizDataManager : MonoBehaviour
             }
         }
     }
-    private string CapitalizeFirstLetter(string text)
+    public static string CapitalizeFirstLetterAndReplace(string text)
     {
         if (string.IsNullOrEmpty(text))
             return text;
+        text = text.Replace("-", " ");
 
         // Convert the first character to uppercase and append the rest of the string
         return char.ToUpper(text[0]) + text.Substring(1);
@@ -120,7 +121,7 @@ public class QuizDataManager : MonoBehaviour
                 img.sprite = pokemon.img;
 
                 // Capitalize the first letter of the Pokemon name
-                string capitalizedPokemonName = CapitalizeFirstLetter(pokemon.name);
+                string capitalizedPokemonName = CapitalizeFirstLetterAndReplace(pokemon.name);
 
                 // Set the modified text to the TMP_Text component
                 textComponent.text = capitalizedPokemonName;

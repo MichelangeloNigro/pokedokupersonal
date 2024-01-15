@@ -10,7 +10,6 @@ public class ButtonGuess : MonoBehaviour
     public TMP_Text PokemonName;
     public void tryGuess()
     {
-       var txt=button.GetComponentInChildren<TMP_Text>(true);
         Debug.Log(button.name);
         if (button.answers.Contains(PokemonName.text.ToLower())) {
             Debug.Log("correct");
@@ -24,5 +23,6 @@ public class ButtonGuess : MonoBehaviour
         }
         UIManager.Instance.turnOffUi();
         UIManager.Instance.changeLife();
-    } 
+    }
+   
 }

@@ -7,6 +7,7 @@ public class ButtonData : MonoBehaviour
 {
     public GameObject InputPanel;
     public GameObject hint;
+    public GameObject hint2;
     public int column;
     public int row;
     public GameObject input1;
@@ -27,6 +28,7 @@ public class ButtonData : MonoBehaviour
     {
         InputPanel.SetActive(true);
         hint.GetComponent<TMP_Text>().text = hintTxt;
+        hint2.GetComponent<TMP_Text>().text = hintTxt;
         ButtonGuess.button = this;
 
     }

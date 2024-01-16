@@ -32,10 +32,7 @@ public class QuizDataManager : MonoBehaviour
     {
         //LoadPkmnsFromJson();
         //linkImg();
-        //foreach(var pkm in pkmDatabase)
-        //{
-        //    yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites,pkm.name));
-        //}
+       
         //  //yield return BuildDB();
         while (correctQuiz != true)
         {

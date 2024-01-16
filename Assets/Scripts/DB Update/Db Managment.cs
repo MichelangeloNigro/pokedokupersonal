@@ -13,13 +13,21 @@ public class DbManagment : MonoBehaviour
 {
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
     public DatabaseScriptable pokedex;
-    public List<TypeScriptableObject> typeScriptable=new List<TypeScriptableObject>();
+    public List<TypeScriptableObject> typeScriptable = new List<TypeScriptableObject>();
 
     public QuestionDictionary possibleQuestions;
 
     private string pathToNames = System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Data\\namesLower.txt";
     private string pathToDB = System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Data\\pkmns.json";
-      void SearchEvolution(ChainLink chain, pkmToSave pokemon)
+    IEnumerator spriteSave()
+    {
+
+        foreach (var pkm in pokedex.Pokedex)
+        {
+            yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites, pkm.name));
+        }
+    }
+    void SearchEvolution(ChainLink chain, pkmToSave pokemon)
     {
         if (chain != null)
         {
@@ -31,10 +39,10 @@ public class DbManagment : MonoBehaviour
             {
 
                 pokemon.evos.Add(chain.evolves_to[0].species.name);// Access details of the evolution
-              
+
                 // Recursively search deeper
                 SearchEvolution(chain.evolves_to[0], pokemon);
-                
+
             }
         }
     }

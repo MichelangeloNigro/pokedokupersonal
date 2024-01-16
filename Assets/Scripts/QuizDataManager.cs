@@ -490,7 +490,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     hint1 = "Evolves with item";
                     firstanswers.AddRange(pokedex.Pokedex
-                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item"))
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
                 }
@@ -498,7 +498,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     hint1 = "Evolves with trade";
                     firstanswers.AddRange(pokedex.Pokedex
-                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade"))
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
                 }
@@ -603,7 +603,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     hint2 = "Evolves with item";
                     secondanswers.AddRange(pokedex.Pokedex
-                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item"))
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
                 }
@@ -611,7 +611,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     hint2 = "Evolves with trade";
                     secondanswers.AddRange(pokedex.Pokedex
-                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade"))
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
                 }

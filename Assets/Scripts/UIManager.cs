@@ -88,7 +88,7 @@ public class UIManager : Singleton<UIManager>
         {
            ShowEndUi();
         }
-        lives.text= "Vite: "+ life.ToString();
+        lives.text= "Vite: "+ life.ToString()+ " /9";
     }
     public void addPoint() {
         points++;
@@ -96,6 +96,6 @@ public class UIManager : Singleton<UIManager>
         {
             ShowEndUi();
         }
-        completeCount.text= "Completati: " + points.ToString();
+        completeCount.text= "Completati: " + points.ToString()+ " /9";
     }
 }

@@ -1192,12 +1192,12 @@ MonoBehaviour:
     sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10103.png
     types:
     - ice
-    region: generation-i
+    region: generation-vii
     mythical: 0
     leggendary: 0
     evos:
-    - vulpix
-    - ninetales
+    - vulpix-alola
+    - ninetales-alola
     isBaby: 0
     trigger:
     - use-item
@@ -1223,12 +1223,12 @@ MonoBehaviour:
     types:
     - ice
     - fairy
-    region: generation-i
+    region: generation-vii
     mythical: 0
     leggendary: 0
     evos:
-    - vulpix
-    - ninetales
+    - vulpix-alola
+    - ninetales-alola
     isBaby: 0
     trigger:
     - use-item
@@ -1448,8 +1448,8 @@ MonoBehaviour:
     mythical: 0
     leggendary: 0
     evos:
-    - diglett
-    - dugtrio
+    - diglett-alola
+    - dugtrio-alola
     isBaby: 0
     trigger:
     - level-up
@@ -1479,8 +1479,8 @@ MonoBehaviour:
     mythical: 0
     leggendary: 0
     evos:
-    - diglett
-    - dugtrio
+    - diglett-alola
+    - dugtrio-alola
     isBaby: 0
     trigger:
     - level-up
@@ -2169,11 +2169,11 @@ MonoBehaviour:
     mythical: 0
     leggendary: 0
     evos:
-    - slowpoke
-    - slowbro
+    - slowpoke-galar
+    - slowbro-galar
     isBaby: 0
     trigger:
-    - level-up
+    - use-item
     img: {fileID: 21300000, guid: 34bbd630b4b5b2b4eb8e863cead88ee5, type: 3}
   - id: 80
     name: slowbro
@@ -2217,11 +2217,11 @@ MonoBehaviour:
     mythical: 0
     leggendary: 0
     evos:
-    - slowpoke
-    - slowbro
+    - slowpoke-galar
+    - slowbro-galar
     isBaby: 0
     trigger:
-    - level-up
+    - use-item
     img: {fileID: 21300000, guid: 5c06f4687fbcc284e94c00f03d0140e4, type: 3}
   - id: 81
     name: magnemite
@@ -4608,10 +4608,10 @@ MonoBehaviour:
     leggendary: 0
     evos:
     - slowpoke
-    - slowbro
+    - slowking
     isBaby: 0
     trigger:
-    - level-up
+    - trade
     img: {fileID: 21300000, guid: 1e2596075f15a86408cd7fb8703dbffc, type: 3}
   - id: 10172
     name: slowking-galar
@@ -4624,10 +4624,10 @@ MonoBehaviour:
     leggendary: 0
     evos:
     - slowpoke
-    - slowbro
+    - slowking-galar
     isBaby: 0
     trigger:
-    - level-up
+    - use-item
     img: {fileID: 21300000, guid: e415fe6b899d8b64987ca90ca0e02c68, type: 3}
   - id: 200
     name: misdreavus
@@ -15941,7 +15941,7 @@ MonoBehaviour:
     evos:
     - cosmog
     - cosmoem
-    - solgaleo
+    - lunala
     isBaby: 0
     trigger:
     - level-up
@@ -16924,7 +16924,7 @@ MonoBehaviour:
     leggendary: 0
     evos:
     - applin
-    - flapple
+    - appletun
     isBaby: 0
     trigger:
     - use-item
@@ -20370,7 +20370,8 @@ MonoBehaviour:
     leggendary: 0
     evos:
     - applin
-    - flapple
+    - dipplin
+    - hydrapple
     isBaby: 0
     trigger:
     - use-item

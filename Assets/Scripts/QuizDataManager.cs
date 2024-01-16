@@ -6,7 +6,8 @@ using UnityEngine.UI;
 using System.Linq;
 using System.IO;
 using Newtonsoft.Json;
-
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 public class QuizDataManager : MonoBehaviour
 {
@@ -23,6 +24,10 @@ public class QuizDataManager : MonoBehaviour
     private string pathToDB = System.IO.Directory.GetCurrentDirectory() +"\\Assets\\Data\\pkmns.json";
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
     public  DatabaseScriptable pokedex;
+    public List <int> regionsextracted=new List<int>();
+    public List <int> caseExtracted=new List<int>();
+    public List<string> regionsId = new List<string> { "generation-i", "generation-ii", "generation-iii", "generation-iv", "generation-v", "generation-vi", "generation-vii", "generation-viii", "generation-ix" };
+    public List<string> regionsName = new List<string> { "Kanto", "Johto", "Hoenn", "Sinnoh", "Unima", "Kalos", "Alola", "Galar", "Paldea" };
     // Start is called before the first frame update
     void Start()
     {
@@ -33,21 +38,26 @@ public class QuizDataManager : MonoBehaviour
         //    yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites,pkm.name));
         //}
         //  //yield return BuildDB();
-        float secs = 0;
         while (correctQuiz != true)
         {
-            secs += Time.deltaTime;
-            if (secs > 90)
-            {
-                break;
-            }
+            extracted.Clear();
+            regionsextracted.Clear();
+            caseExtracted.Clear();
+            
+
             randomInputs();
             GetPokemonCorrectList();
             //    yield return StartCoroutine(GetPokemonCorrectList());
         }
         //  yield return populateTypeScriptable();
     }
+    public IEnumerator abort()
+    {
+        yield return new WaitForSecondsRealtime(5);
 
+        SceneManager.LoadScene(0);
+        Debug.Log("error");
+    }
     // Update is called once per frame
     void Update()
     {
@@ -109,10 +119,16 @@ public class QuizDataManager : MonoBehaviour
             Destroy(child.gameObject);
             // If you want immediate destruction, use DestroyImmediate(child.gameObject) instead
         }
+        int maxdraw = 0;
         foreach (var pokemon in pokedex.Pokedex)
         {
+            if (maxdraw == 50)
+            {
+                return;
+            }
             if (pokemon.name.Contains(txt))
             {
+                maxdraw++;
                 GameObject newPokemonObject = Instantiate(pokemonRow, contentList.transform);
                 TMP_Text textComponent = newPokemonObject.GetComponentInChildren<TMP_Text>();
                 Image img = newPokemonObject.GetComponentInChildren<Image>();
@@ -213,39 +229,149 @@ public class QuizDataManager : MonoBehaviour
     }
     private void randomInputs()
     {
+        caseExtracted.Clear();
+        regionsextracted.Clear();
         foreach (var item in inputs)
         {
-            if (Random.Range(0, 1) == 0)
+            item.GetComponentInChildren<Image>(true).enabled = false;
+            item.GetComponent<TMP_Text>().enabled = false;
+            int caseInput = Random.Range(0, 11);
+            do
+            {
+                caseInput = Random.Range(0, 11);
+            } while (caseExtracted.Contains(caseInput)&&regionsextracted.Count<3);
+            if (caseInput == 0)
             {
                 int tmp;
                 bool validTmpFound = false;
-                item.GetComponent<TMP_Text>().enabled = false;
                 do
                 {
                     tmp = Random.Range(0, possibleQuestions.TypeId.Count);
                     var randomKvp = possibleQuestions.TypeId.ElementAt(tmp);
                     string name = randomKvp.Value;
+                    item.GetComponent<TMP_Text>().text = "";
+
                     if (!extracted.Contains(tmp))
                     {
                         extracted.Add(tmp);
                       
-                           
+                            
                                 Image src = item.GetComponentInChildren<Image>(true);
                                 src.sprite = randomKvp.Key;
                                 validTmpFound = true;
-                                break; // Exit the loop once a match is found
+                        item.GetComponent<TMP_Text>().enabled = false;
+                        src.enabled =true;
+                        Debug.Log(item.name +" is"+ name);
+
+                        break; // Exit the loop once a match is found
                             
                         
                     }
                 } while (!validTmpFound);
             }
-            else
+          
+            if (caseInput == 1)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                int tmpRegion;
+                do
+                {
+                    tmpRegion = Random.Range(0, 9);
+                } while (regionsextracted.Contains(tmpRegion));
+
+                regionsextracted.Add(tmpRegion);
+                item.GetComponent<TMP_Text>().text = regionsName[tmpRegion];
+                Debug.Log(item.name + " is" + regionsName[tmpRegion]);
+
+
+            }
+            if (caseInput == 2)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(2);
+                item.GetComponent<TMP_Text>().text = "Baby";
+                Debug.Log(item.name + " is baby" );
+
+            }
+            if (caseInput == 3)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(3);
+                item.GetComponent<TMP_Text>().text = "Legendary";
+                Debug.Log(item.name + " is Legendary");
+
+            }
+            if (caseInput == 4)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(4);
+                item.GetComponent<TMP_Text>().text = "Mythical";
+                Debug.Log(item.name + " is Mythical");
+
+            }
+            if (caseInput == 5)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(5);
+                item.GetComponent<TMP_Text>().text = "First in evolution line";
+                Debug.Log(item.name + " is first evo ");
+
+            }
+            if (caseInput == 6)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(6);
+                item.GetComponent<TMP_Text>().text = "Second in evolution line";
+                Debug.Log(item.name + " is sec evo ");
+
+            }
+            if (caseInput == 7)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(7);
+                caseExtracted.Add(8);
+                item.GetComponent<TMP_Text>().text = "Third in evolution line";
+                Debug.Log(item.name + " is thir evo ");
+
+            }
+            if (caseInput == 8)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(8);
+                caseExtracted.Add(7);
+                item.GetComponent<TMP_Text>().text = "Last in evolution line";
+                Debug.Log(item.name + " is last evo ");
+
+            }
+            if (caseInput == 9)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(9);
+                item.GetComponent<TMP_Text>().text = "Evolves with item";
+                Debug.Log(item.name + " Evolves with item ");
+
+            }
+            if (caseInput == 10)
+            {
+                item.GetComponentInChildren<Image>(true).enabled = false;
+                item.GetComponent<TMP_Text>().enabled = true;
+                caseExtracted.Add(10);
+                item.GetComponent<TMP_Text>().text = "Evolves with trade";
+                Debug.Log(item.name + " Evolves with trade ");
 
             }
         }
     }
+    
 
     private IEnumerator FindAnswersCoroutine(string query, System.Action<string> callback)
     {
@@ -283,7 +409,11 @@ public class QuizDataManager : MonoBehaviour
            
             List<string> firstanswers = new List<string>();
             List<string> secondanswers = new List<string>();
+            string hint1 = "";
+            string hint2 = "";
             var img1 = item.input1.GetComponentInChildren<Image>(true);
+            var txtInput1 = item.input1.GetComponent<TMP_Text>();
+            var txtInput2 = item.input2.GetComponent<TMP_Text>();
             if (!item.input1.GetComponent<TMP_Text>().enabled)
             {
                 foreach(var type in typeScriptable)
@@ -291,12 +421,103 @@ public class QuizDataManager : MonoBehaviour
                     if (type.typeName== possibleQuestions.TypeId[img1.sprite])
                     {
                         firstanswers.AddRange(type.pokemons);
+                        hint1 = type.name.Replace("Type_","");
                         break;
 
                     }
                 }
             }
-            else { }
+            else {
+
+                if (txtInput1.text == "Baby")
+                {
+                    hint1 = "Is Baby";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.isBaby == true)
+                           .Select(pk => pk.name)
+                           .ToList());
+
+                }
+                else if (txtInput1.text == "Legendary")
+                {
+                    hint1 = "Is Legendary";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.leggendary == true)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "Mythical")
+                {
+                    hint1 = "Is Mythical";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.mythical == true)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "First in evolution line")
+                {
+                    hint1 = "Is First in evolution line";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos[0] == pk.name)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "Second in evolution line")
+                {
+                    hint1 = "Is Second in evolution line";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos.Count >= 2 && pk.evos[1] == pk.name && pk.evos.Count >= 3)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "Third in evolution line")
+                {
+                    hint1 = "Is Third in evolution line";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos.Count >= 3 && pk.evos[2] == pk.name)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "Last in evolution line")
+                {
+                    hint1 = "Is Last in evolution line";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.trigger.Count >0 && pk.evos[pk.evos.Count-1] == pk.name)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "Evolves with item")
+                {
+                    hint1 = "Evolves with item";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item"))
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput1.text == "Evolves with trade")
+                {
+                    hint1 = "Evolves with trade";
+                    firstanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade"))
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+               
+                else
+                {
+                    string regionId = regionsId[regionsName.IndexOf(txtInput1.text)];
+                    hint1 = txtInput1.text;
+                    firstanswers.AddRange(pokedex.Pokedex
+                        .Where(pk => pk.region == regionId)
+                        .Select(pk => pk.name)
+                        .ToList());
+                }
+                      
+                       
+                
+
+
+            }
 
             if (!item.input2.GetComponent<TMP_Text>().enabled)
             {
@@ -307,19 +528,121 @@ public class QuizDataManager : MonoBehaviour
                     if (type.typeName == possibleQuestions.TypeId[img.sprite])
                     {
                         secondanswers.AddRange(type.pokemons);
+                        hint2 = type.name.Replace("Type_", "");
                         break;
                     }
                 }
-                item.hintTxt = "Pokemon: " + possibleQuestions.TypeId[img1.sprite].ToString() + " / " + possibleQuestions.TypeId[img.sprite].ToString();
             }
-            else { }
+            else {
+                if (txtInput2.text == "Baby")
+                {
+                    hint2 = "Is Baby";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.isBaby == true)
+                           .Select(pk => pk.name)
+                           .ToList());
+
+                }
+                else if (txtInput2.text == "Legendary")
+                {
+                    hint2 = "Is Legendary";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.leggendary == true)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "Mythical")
+                {
+                    hint2 = "Is Mythical";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.mythical == true)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "First in evolution line")
+                {
+                    hint2 = "Is First in evolution line";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos[0] == pk.name&&pk.evos.Count>=2)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "First in evolution line")
+                {
+                    hint2 = "Is First in evolution line";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos[0] == pk.name && pk.evos.Count >= 2)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "Second in evolution line")
+                {
+                    hint2 = "Is Second in evolution line";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos.Count >= 2 && pk.evos[1] == pk.name && pk.evos.Count >= 3)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "Third in evolution line")
+                {
+                    hint2 = "Is Third in evolution line";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.evos.Count >= 3 && pk.evos[2] == pk.name)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "Last in evolution line")
+                {
+                    hint2 = "Is Last in evolution line";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.trigger.Count > 0 && pk.evos[pk.evos.Count - 1] == pk.name)
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == "Evolves with item")
+                {
+                    hint2 = "Evolves with item";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item"))
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+                else if (txtInput2.text == " Evolves with trade")
+                {
+                    hint2 = "Evolves with trade";
+                    secondanswers.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade"))
+                           .Select(pk => pk.name)
+                           .ToList());
+                }
+
+                else
+                {
+                    string regionId = regionsId[regionsName.IndexOf(txtInput2.text)];
+                    hint2 = txtInput2.text;
+                    secondanswers.AddRange(pokedex.Pokedex
+                        .Where(pk => pk.region == regionId)
+                        .Select(pk => pk.name)
+                        .ToList());
+
+                }
+
+
+
+
+
+            }
+            
 
             item.answers = firstanswers.Intersect(secondanswers).ToList();
             if (item.answers.Count == 0)
             {
                 correctQuiz = false;
+                regionsextracted.Clear();
+
                 break;
             }
+            item.hintTxt = "Pokemon: " + hint1 + " and " + hint2;
             correctQuiz = true;
         }
     }

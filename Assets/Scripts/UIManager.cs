@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
+using UnityEngine.SceneManagement;
 
 public class UIManager : Singleton<UIManager>
 {
@@ -71,7 +72,15 @@ public class UIManager : Singleton<UIManager>
             item.onClick.AddListener(drawList);
         }
     }
+    public void Reset()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+    public void exit()
+    {
+        SceneManager.LoadScene("MainMenu");
 
+    }
     public void changeLife()
     {
         life -= 1;

@@ -607,7 +607,7 @@ public class QuizDataManager : MonoBehaviour
                            .Select(pk => pk.name)
                            .ToList());
                 }
-                else if (txtInput2.text == " Evolves with trade")
+                else if (txtInput2.text == "Evolves with trade")
                 {
                     hint2 = "Evolves with trade";
                     secondanswers.AddRange(pokedex.Pokedex

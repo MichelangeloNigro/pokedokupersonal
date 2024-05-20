@@ -32,7 +32,44 @@ public class QuizDataManager : MonoBehaviour
     {
         //LoadPkmnsFromJson();
         //linkImg();
-       
+        if(OptionsSingleton.Instance.kan){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-i")
+                           .ToList());
+        }
+         if(OptionsSingleton.Instance.Jo){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-ii")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Ho){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-iii")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Si){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-iv")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Un){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-v")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Kal){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-vi")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Al){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-vii")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Ga){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-viii")
+                           .ToList());
+        }  if(OptionsSingleton.Instance.Pa){
+            pkmDatabase.AddRange(pokedex.Pokedex
+                           .Where(pk => pk.region == "generation-ix")
+                           .ToList());
+        }
         //  //yield return BuildDB();
         while (correctQuiz != true)
         {
@@ -82,7 +119,7 @@ public class QuizDataManager : MonoBehaviour
             // If you want immediate destruction, use DestroyImmediate(child.gameObject) instead
         }
         int maxdraw = 0;
-        foreach (var pokemon in pokedex.Pokedex)
+        foreach (var pokemon in pkmDatabase)
         {
             if (maxdraw == 50)
             {
@@ -90,6 +127,7 @@ public class QuizDataManager : MonoBehaviour
             }
             if (pokemon.name.Contains(txt))
             {
+                Debug.Log(maxdraw);
                 maxdraw++;
                 GameObject newPokemonObject = Instantiate(pokemonRow, contentList.transform);
                 TMP_Text textComponent = newPokemonObject.GetComponentInChildren<TMP_Text>();
@@ -285,7 +323,7 @@ public class QuizDataManager : MonoBehaviour
                 if (txtInput1.text == "Baby")
                 {
                     hint1 = "Is Baby";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.isBaby == true)
                            .Select(pk => pk.name)
                            .ToList());
@@ -294,7 +332,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Legendary")
                 {
                     hint1 = "Is Legendary";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.leggendary == true)
                            .Select(pk => pk.name)
                            .ToList());
@@ -302,7 +340,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Mythical")
                 {
                     hint1 = "Is Mythical";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.mythical == true)
                            .Select(pk => pk.name)
                            .ToList());
@@ -310,7 +348,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "First in evolution line")
                 {
                     hint1 = "Is First in evolution line";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos[0] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -318,7 +356,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Second in evolution line")
                 {
                     hint1 = "Is Second in evolution line";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos.Count >= 2 && pk.evos[1] == pk.name && pk.evos.Count >= 3)
                            .Select(pk => pk.name)
                            .ToList());
@@ -326,7 +364,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Third in evolution line")
                 {
                     hint1 = "Is Third in evolution line";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos.Count >= 3 && pk.evos[2] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -334,7 +372,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Last in evolution line")
                 {
                     hint1 = "Is Last in evolution line";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.trigger.Count >0 && pk.evos[pk.evos.Count-1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -342,7 +380,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Evolves with item")
                 {
                     hint1 = "Evolves with item";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -350,7 +388,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput1.text == "Evolves with trade")
                 {
                     hint1 = "Evolves with trade";
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                            .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -360,7 +398,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     string regionId = regionsId[regionsName.IndexOf(txtInput1.text)];
                     hint1 = txtInput1.text;
-                    firstanswers.AddRange(pokedex.Pokedex
+                    firstanswers.AddRange(pkmDatabase
                         .Where(pk => pk.region == regionId)
                         .Select(pk => pk.name)
                         .ToList());
@@ -390,7 +428,7 @@ public class QuizDataManager : MonoBehaviour
                 if (txtInput2.text == "Baby")
                 {
                     hint2 = "Is Baby";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.isBaby == true)
                            .Select(pk => pk.name)
                            .ToList());
@@ -399,7 +437,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Legendary")
                 {
                     hint2 = "Is Legendary";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.leggendary == true)
                            .Select(pk => pk.name)
                            .ToList());
@@ -407,7 +445,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Mythical")
                 {
                     hint2 = "Is Mythical";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.mythical == true)
                            .Select(pk => pk.name)
                            .ToList());
@@ -415,7 +453,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "First in evolution line")
                 {
                     hint2 = "Is First in evolution line";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos[0] == pk.name&&pk.evos.Count>=2)
                            .Select(pk => pk.name)
                            .ToList());
@@ -423,7 +461,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "First in evolution line")
                 {
                     hint2 = "Is First in evolution line";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos[0] == pk.name && pk.evos.Count >= 2)
                            .Select(pk => pk.name)
                            .ToList());
@@ -431,7 +469,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Second in evolution line")
                 {
                     hint2 = "Is Second in evolution line";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos.Count >= 2 && pk.evos[1] == pk.name && pk.evos.Count >= 3)
                            .Select(pk => pk.name)
                            .ToList());
@@ -439,7 +477,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Third in evolution line")
                 {
                     hint2 = "Is Third in evolution line";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.evos.Count >= 3 && pk.evos[2] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -447,7 +485,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Last in evolution line")
                 {
                     hint2 = "Is Last in evolution line";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.trigger.Count > 0 && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -455,7 +493,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Evolves with item")
                 {
                     hint2 = "Evolves with item";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("use-item") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -463,7 +501,7 @@ public class QuizDataManager : MonoBehaviour
                 else if (txtInput2.text == "Evolves with trade")
                 {
                     hint2 = "Evolves with trade";
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                            .Where(pk => pk.trigger.Count > 0 && pk.trigger.Contains("trade") && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
@@ -473,7 +511,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     string regionId = regionsId[regionsName.IndexOf(txtInput2.text)];
                     hint2 = txtInput2.text;
-                    secondanswers.AddRange(pokedex.Pokedex
+                    secondanswers.AddRange(pkmDatabase
                         .Where(pk => pk.region == regionId)
                         .Select(pk => pk.name)
                         .ToList());

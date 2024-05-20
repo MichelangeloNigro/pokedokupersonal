@@ -16,15 +16,17 @@ public class QuizDataManager : MonoBehaviour
     private List<int> extracted = new List<int>();
     public GameObject pokemonRow;
     public GameObject contentList;
-    public List<TypeScriptableObject> typeScriptable=new List<TypeScriptableObject>();
+    public List<TypeScriptableObject> typeScriptable = new List<TypeScriptableObject>();
 
     public QuestionDictionary possibleQuestions;
-    public bool correctQuiz=false;
-    
+    public bool correctQuiz = false;
+
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
-    public  DatabaseScriptable pokedex;
-    public List <int> regionsextracted=new List<int>();
-    public List <int> caseExtracted=new List<int>();
+    public DatabaseScriptable pokedex;
+    public List<int> regionsextracted = new List<int>();
+    public List<int> caseExtracted = new List<int>();
+    public List<int> possibleQuestion = new List<int>();
+
     public List<string> regionsId = new List<string> { "generation-i", "generation-ii", "generation-iii", "generation-iv", "generation-v", "generation-vi", "generation-vii", "generation-viii", "generation-ix" };
     public List<string> regionsName = new List<string> { "Kanto", "Johto", "Hoenn", "Sinnoh", "Unima", "Kalos", "Alola", "Galar", "Paldea" };
     // Start is called before the first frame update
@@ -32,51 +34,99 @@ public class QuizDataManager : MonoBehaviour
     {
         //LoadPkmnsFromJson();
         //linkImg();
-        if(OptionsSingleton.Instance.kan){
+        if (OptionsSingleton.Instance.kan)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-i")
                            .ToList());
         }
-         if(OptionsSingleton.Instance.Jo){
+        if (OptionsSingleton.Instance.Jo)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-ii")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Ho){
+        }
+        if (OptionsSingleton.Instance.Ho)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-iii")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Si){
+        }
+        if (OptionsSingleton.Instance.Si)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-iv")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Un){
+        }
+        if (OptionsSingleton.Instance.Un)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-v")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Kal){
+        }
+        if (OptionsSingleton.Instance.Kal)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-vi")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Al){
+        }
+        if (OptionsSingleton.Instance.Al)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-vii")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Ga){
+        }
+        if (OptionsSingleton.Instance.Ga)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-viii")
                            .ToList());
-        }  if(OptionsSingleton.Instance.Pa){
+        }
+        if (OptionsSingleton.Instance.Pa)
+        {
             pkmDatabase.AddRange(pokedex.Pokedex
                            .Where(pk => pk.region == "generation-ix")
                            .ToList());
         }
+        if (OptionsSingleton.Instance.types)
+        {
+            possibleQuestion.Add(0);
+
+        }
+        if (OptionsSingleton.Instance.region)
+        {
+            possibleQuestion.Add(1);
+
+        }
+        if (OptionsSingleton.Instance.evoCon)
+        {
+            possibleQuestion.Add(9);
+            possibleQuestion.Add(10);
+        }
+        if (OptionsSingleton.Instance.Chain)
+        {
+            possibleQuestion.Add(5);
+            possibleQuestion.Add(6);
+            possibleQuestion.Add(7);
+            possibleQuestion.Add(8);
+        }
+        if (OptionsSingleton.Instance.Leggendary)
+        {
+            possibleQuestion.Add(3);
+            possibleQuestion.Add(4);
+        }
+          if (OptionsSingleton.Instance.Leggendary)
+        {
+            possibleQuestion.Add(2);
+        }
+
         //  //yield return BuildDB();
         while (correctQuiz != true)
         {
             extracted.Clear();
             regionsextracted.Clear();
             caseExtracted.Clear();
-            
+
 
             randomInputs();
             GetPokemonCorrectList();
@@ -102,7 +152,7 @@ public class QuizDataManager : MonoBehaviour
         //     Debug.Log(pokeApiRequester.Instance.answer);
         // }
     }
-     
+
     public static string CapitalizeFirstLetterAndReplace(string text)
     {
         if (string.IsNullOrEmpty(text))
@@ -112,7 +162,8 @@ public class QuizDataManager : MonoBehaviour
         // Convert the first character to uppercase and append the rest of the string
         return char.ToUpper(text[0]) + text.Substring(1);
     }
-    public void drawList(string txt) {
+    public void drawList(string txt)
+    {
         foreach (Transform child in contentList.transform)
         {
             Destroy(child.gameObject);
@@ -143,10 +194,10 @@ public class QuizDataManager : MonoBehaviour
                 textComponent.text = capitalizedPokemonName;
             }
         }
-    
+
     }
 
-       private void randomInputs()
+    private void randomInputs()
     {
         caseExtracted.Clear();
         regionsextracted.Clear();
@@ -154,12 +205,12 @@ public class QuizDataManager : MonoBehaviour
         {
             item.GetComponentInChildren<Image>(true).enabled = false;
             item.GetComponent<TMP_Text>().enabled = false;
-            int caseInput = Random.Range(0, 11);
+            int caseInput = Random.Range(0, possibleQuestion.Count);
             do
             {
-                caseInput = Random.Range(0, 11);
-            } while (caseExtracted.Contains(caseInput)&&regionsextracted.Count<3);
-            if (caseInput == 0)
+            caseInput = Random.Range(0, possibleQuestion.Count);
+            } while (caseExtracted.Contains(caseInput) && regionsextracted.Count < 3);
+            if (possibleQuestion[caseInput] == 0)
             {
                 int tmp;
                 bool validTmpFound = false;
@@ -173,23 +224,23 @@ public class QuizDataManager : MonoBehaviour
                     if (!extracted.Contains(tmp))
                     {
                         extracted.Add(tmp);
-                      
-                            
-                                Image src = item.GetComponentInChildren<Image>(true);
-                                src.sprite = randomKvp.Key;
-                                validTmpFound = true;
+
+
+                        Image src = item.GetComponentInChildren<Image>(true);
+                        src.sprite = randomKvp.Key;
+                        validTmpFound = true;
                         item.GetComponent<TMP_Text>().enabled = false;
-                        src.enabled =true;
-                        Debug.Log(item.name +" is"+ name);
+                        src.enabled = true;
+                        Debug.Log(item.name + " is" + name);
 
                         break; // Exit the loop once a match is found
-                            
-                        
+
+
                     }
                 } while (!validTmpFound);
             }
-          
-            if (caseInput == 1)
+
+            if (possibleQuestion[caseInput]  == 1)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -205,16 +256,16 @@ public class QuizDataManager : MonoBehaviour
 
 
             }
-            if (caseInput == 2)
+            if (possibleQuestion[caseInput]  == 2)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
                 caseExtracted.Add(2);
                 item.GetComponent<TMP_Text>().text = "Baby";
-                Debug.Log(item.name + " is baby" );
+                Debug.Log(item.name + " is baby");
 
             }
-            if (caseInput == 3)
+            if (possibleQuestion[caseInput]  == 3)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -223,7 +274,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " is Legendary");
 
             }
-            if (caseInput == 4)
+            if (possibleQuestion[caseInput]  == 4)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -232,7 +283,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " is Mythical");
 
             }
-            if (caseInput == 5)
+            if (possibleQuestion[caseInput]  == 5)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -241,7 +292,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " is first evo ");
 
             }
-            if (caseInput == 6)
+            if (possibleQuestion[caseInput]  == 6)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -250,7 +301,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " is sec evo ");
 
             }
-            if (caseInput == 7)
+            if (possibleQuestion[caseInput]  == 7)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -260,7 +311,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " is thir evo ");
 
             }
-            if (caseInput == 8)
+            if (possibleQuestion[caseInput]  == 8)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -270,7 +321,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " is last evo ");
 
             }
-            if (caseInput == 9)
+            if (possibleQuestion[caseInput]  == 9)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -279,7 +330,7 @@ public class QuizDataManager : MonoBehaviour
                 Debug.Log(item.name + " Evolves with item ");
 
             }
-            if (caseInput == 10)
+            if (possibleQuestion[caseInput]  == 10)
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
@@ -290,14 +341,14 @@ public class QuizDataManager : MonoBehaviour
             }
         }
     }
-    
 
-  
+
+
     private void GetPokemonCorrectList()
     {
         foreach (var item in buttons)
         {
-           
+
             List<string> firstanswers = new List<string>();
             List<string> secondanswers = new List<string>();
             string hint1 = "";
@@ -307,18 +358,19 @@ public class QuizDataManager : MonoBehaviour
             var txtInput2 = item.input2.GetComponent<TMP_Text>();
             if (!item.input1.GetComponent<TMP_Text>().enabled)
             {
-                foreach(var type in typeScriptable)
+                foreach (var type in typeScriptable)
                 {
-                    if (type.typeName== possibleQuestions.TypeId[img1.sprite])
+                    if (type.typeName == possibleQuestions.TypeId[img1.sprite])
                     {
                         firstanswers.AddRange(type.pokemons);
-                        hint1 = type.name.Replace("Type_","");
+                        hint1 = type.name.Replace("Type_", "");
                         break;
 
                     }
                 }
             }
-            else {
+            else
+            {
 
                 if (txtInput1.text == "Baby")
                 {
@@ -373,7 +425,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     hint1 = "Is Last in evolution line";
                     firstanswers.AddRange(pkmDatabase
-                           .Where(pk => pk.trigger.Count >0 && pk.evos[pk.evos.Count-1] == pk.name)
+                           .Where(pk => pk.trigger.Count > 0 && pk.evos[pk.evos.Count - 1] == pk.name)
                            .Select(pk => pk.name)
                            .ToList());
                 }
@@ -393,7 +445,7 @@ public class QuizDataManager : MonoBehaviour
                            .Select(pk => pk.name)
                            .ToList());
                 }
-               
+
                 else
                 {
                     string regionId = regionsId[regionsName.IndexOf(txtInput1.text)];
@@ -403,9 +455,9 @@ public class QuizDataManager : MonoBehaviour
                         .Select(pk => pk.name)
                         .ToList());
                 }
-                      
-                       
-                
+
+
+
 
 
             }
@@ -424,7 +476,8 @@ public class QuizDataManager : MonoBehaviour
                     }
                 }
             }
-            else {
+            else
+            {
                 if (txtInput2.text == "Baby")
                 {
                     hint2 = "Is Baby";
@@ -454,7 +507,7 @@ public class QuizDataManager : MonoBehaviour
                 {
                     hint2 = "Is First in evolution line";
                     secondanswers.AddRange(pkmDatabase
-                           .Where(pk => pk.evos[0] == pk.name&&pk.evos.Count>=2)
+                           .Where(pk => pk.evos[0] == pk.name && pk.evos.Count >= 2)
                            .Select(pk => pk.name)
                            .ToList());
                 }
@@ -523,7 +576,7 @@ public class QuizDataManager : MonoBehaviour
 
 
             }
-            
+
 
             item.answers = firstanswers.Intersect(secondanswers).ToList();
             if (item.answers.Count == 0)
@@ -543,24 +596,24 @@ public class QuizDataManager : MonoBehaviour
 
 public class Pokemon
 {
-    public string name ;
-    public string url ;
+    public string name;
+    public string url;
 }
 [System.Serializable]
 
 public class pokemonwrapper
 {
-    public Pokemon pokemon ;
-    public int slot ;
+    public Pokemon pokemon;
+    public int slot;
 }
 
 [System.Serializable]
 public class Root
 {
- 
+
     public string name;
-   
-    public List<pokemonwrapper> pokemon ;
+
+    public List<pokemonwrapper> pokemon;
 }
 
 [System.Serializable]
@@ -576,8 +629,8 @@ public class Icons
 
 public class pkm
 {
-    
-   
+
+
     public int id;
     public string name;
     public Spritez sprites;
@@ -595,15 +648,15 @@ public class pkmToSave
     public int id;
     public string name;
     public string sprites;
-    public List<string> types=new List<string>();
+    public List<string> types = new List<string>();
 
     public string region;
     public bool mythical;
     public bool leggendary;
 
-    public List<string> evos= new List<string>();
+    public List<string> evos = new List<string>();
     public bool isBaby;
-    public List<string> trigger=new List<string>();
+    public List<string> trigger = new List<string>();
 
     public Sprite img;
 
@@ -614,9 +667,9 @@ public class pkmToSave
 
 public class Spritez
 {
-   
+
     public string front_default;
-   
+
 }
 [System.Serializable]
 
@@ -663,7 +716,7 @@ public class chain
 public class chainData
 {
     public int id;
-    public  ChainLink chain;
+    public ChainLink chain;
 }
 [System.Serializable]
 public class EvolutionData
@@ -695,7 +748,7 @@ public class ChainLink
 
 public class varitieswrapper
 {
-    public bool is_default ;
+    public bool is_default;
     public pokemon pokemon;
 }
 [System.Serializable]

@@ -1,8 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.AdaptivePerformance.Editor;
-using UnityEngine;
+
 using UnityEngine.UI;
 
 public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
@@ -14,6 +10,8 @@ public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
     public bool evoCon = true;
     public bool Chain = true;
     public bool Leggendary = true;
+    public bool baby = true;
+
 
     public difficulty dif = difficulty.random;
     public bool kan = true;
@@ -25,17 +23,65 @@ public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
     public bool Al = true;
     public bool Ga = true;
     public bool Pa = true;
-    public Button rand;    
+    public Button rand;
     public Button easy;
     public Button medium;
     public Button hard;
+    public void reset()
+    {
+        normalized = false;
+        types = true;
+        region = true;
+        evoCon = true;
+        Chain = true;
+        Leggendary = true;
+        baby = true;
+
+
+        dif = difficulty.random;
+        kan = true;
+        Jo = true;
+        Ho = true;
+        Si = true;
+        Un = true;
+        Kal = true;
+        Al = true;
+        Ga = true;
+        Pa = true;
+    }
+    public void settypes(bool b)
+    {
+        types = b;
+    }
+    public void setregion(bool b)
+    {
+        region = b;
+    }
+    public void setevocon(bool b)
+    {
+        evoCon = b;
+    }
+    public void setchain(bool b)
+    {
+        Chain = b;
+    }
+    public void setleggendary(bool b)
+    {
+        Leggendary = b;
+    }
+    public void setbaby(bool b)
+    {
+        baby = b;
+    }
+
+
 
     public void SetDiff(string diff)
     {
         rand.interactable = true;
-        easy.interactable= true;
-        medium.interactable= true;
-        hard.interactable= true;    
+        easy.interactable = true;
+        medium.interactable = true;
+        hard.interactable = true;
         if (diff == "Random")
         {
             dif = difficulty.random;
@@ -45,19 +91,19 @@ public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
         else if (diff == "Easy")
         {
             dif = difficulty.easy;
-            easy.interactable=false;
+            easy.interactable = false;
 
         }
         else if (diff == "Medium")
         {
             dif = difficulty.medium;
-            medium.interactable=false;
+            medium.interactable = false;
 
         }
         else if (diff == "Hard")
         {
             dif = difficulty.hard;
-            hard.interactable=false;
+            hard.interactable = false;
         }
     }
     public void setBoolkan(bool b)

@@ -78,7 +78,7 @@ public class UIManager : Singleton<UIManager>
     }
     public void exit()
     {
-        OptionsSingleton.Instance.reset();
+        Destroy(OptionsSingleton.Instance.gameObject);
         SceneManager.LoadScene("MainMenu");
 
 

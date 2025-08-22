@@ -209,7 +209,7 @@ public class QuizDataManager : MonoBehaviour
             do
             {
             caseInput = Random.Range(0, possibleQuestion.Count);
-            } while (caseExtracted.Contains(caseInput) && regionsextracted.Count < 3);
+            } while (caseExtracted.Contains(possibleQuestion[caseInput]) /*&& regionsextracted.Count < 3*/);
             if (possibleQuestion[caseInput] == 0)
             {
                 int tmp;
@@ -260,7 +260,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(2);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "Baby";
                 Debug.Log(item.name + " is baby");
 
@@ -269,7 +269,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(3);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "Legendary";
                 Debug.Log(item.name + " is Legendary");
 
@@ -278,7 +278,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(4);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "Mythical";
                 Debug.Log(item.name + " is Mythical");
 
@@ -287,7 +287,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(5);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "First in evolution line";
                 Debug.Log(item.name + " is first evo ");
 
@@ -296,7 +296,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(6);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "Second in evolution line";
                 Debug.Log(item.name + " is sec evo ");
 
@@ -305,8 +305,8 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(7);
-                caseExtracted.Add(8);
+                caseExtracted.Add(possibleQuestion[caseInput]);
+                //caseExtracted.Add(8);
                 item.GetComponent<TMP_Text>().text = "Third in evolution line";
                 Debug.Log(item.name + " is thir evo ");
 
@@ -315,8 +315,8 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(8);
-                caseExtracted.Add(7);
+                caseExtracted.Add(possibleQuestion[caseInput]);
+                //caseExtracted.Add(7);
                 item.GetComponent<TMP_Text>().text = "Last in evolution line";
                 Debug.Log(item.name + " is last evo ");
 
@@ -325,7 +325,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(9);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "Evolves with item";
                 Debug.Log(item.name + " Evolves with item ");
 
@@ -334,7 +334,7 @@ public class QuizDataManager : MonoBehaviour
             {
                 item.GetComponentInChildren<Image>(true).enabled = false;
                 item.GetComponent<TMP_Text>().enabled = true;
-                caseExtracted.Add(10);
+                caseExtracted.Add(possibleQuestion[caseInput]);
                 item.GetComponent<TMP_Text>().text = "Evolves with trade";
                 Debug.Log(item.name + " Evolves with trade ");
 

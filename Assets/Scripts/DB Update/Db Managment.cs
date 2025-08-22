@@ -8,6 +8,8 @@ using System.IO;
 using Newtonsoft.Json;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using Sirenix.OdinInspector;
+using Unity.VisualScripting;
 
 public class DbManagment : MonoBehaviour
 {
@@ -19,12 +21,23 @@ public class DbManagment : MonoBehaviour
 
     private string pathToNames = System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Data\\namesLower.txt";
     private string pathToDB = System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Data\\pkmns.json";
+    [Button("update sprites (only during play)")]
+    public void spriteUpdate()
+    {
+        StartCoroutine(spriteSave());
+    }
     IEnumerator spriteSave()
     {
 
         foreach (var pkm in pokedex.Pokedex)
         {
-            yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites, pkm.name));
+            if (pkm.sprites == "")
+            {
+                yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon/" + pkm.name));
+                pkm answerpkm = JsonUtility.FromJson<pkm>(pokeApiRequester.Instance.answer);
+                pkm.sprites = answerpkm.sprites.front_default;
+                yield return StartCoroutine(pokeApiRequester.Instance.saveSprite(pkm.sprites, pkm.name));
+            }
         }
     }
     void SearchEvolution(ChainLink chain, pkmToSave pokemon)

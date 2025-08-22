@@ -905,7 +905,7 @@ MonoBehaviour:
     img: {fileID: 0}
   - id: 10160
     name: pikachu-world-cap
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10160.png
     types:
     - electric
     region: generation-i
@@ -919,7 +919,7 @@ MonoBehaviour:
     trigger:
     - level-up
     - use-item
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 12ee591fd4a7ae5429a7e23c2e71b6af, type: 3}
   - id: 10199
     name: pikachu-gmax
     sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10199.png
@@ -17675,7 +17675,7 @@ MonoBehaviour:
     img: {fileID: 21300000, guid: a448579c8a6ff9548907eae8f8f008a5, type: 3}
   - id: 10187
     name: morpeko-hangry
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10187.png
     types:
     - electric
     - dark
@@ -17686,7 +17686,7 @@ MonoBehaviour:
     - morpeko
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: cdcf20c01295deb4ca92a1e8b6ea374b, type: 3}
   - id: 878
     name: cufant
     sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/878.png
@@ -18049,7 +18049,7 @@ MonoBehaviour:
     img: {fileID: 21300000, guid: c00df47615ecb2d40b422d3170fd4217, type: 3}
   - id: 10192
     name: zarude-dada
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10192.png
     types:
     - dark
     - grass
@@ -18060,7 +18060,7 @@ MonoBehaviour:
     - zarude
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 1488363ef2224424bab2ec01cf817773, type: 3}
   - id: 894
     name: regieleki
     sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/894.png
@@ -20346,7 +20346,7 @@ MonoBehaviour:
     img: {fileID: 21300000, guid: 98cb7e700a8a6ff4b91a899a6b755fba, type: 3}
   - id: 1018
     name: archaludon
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1018.png
     types:
     - steel
     - dragon
@@ -20358,10 +20358,10 @@ MonoBehaviour:
     - archaludon
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 847b1f75a2631854bb905acdb91ec64f, type: 3}
   - id: 1019
     name: hydrapple
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1019.png
     types:
     - grass
     - dragon
@@ -20375,10 +20375,10 @@ MonoBehaviour:
     isBaby: 0
     trigger:
     - use-item
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 8c7ed5c4b9f6d064f92dcbf55269b1e8, type: 3}
   - id: 1020
     name: gouging-fire
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1020.png
     types:
     - fire
     - dragon
@@ -20389,10 +20389,10 @@ MonoBehaviour:
     - gouging-fire
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 9c0b17d1d19c8d847a8cc1fe378e2a85, type: 3}
   - id: 1021
     name: raging-bolt
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1021.png
     types:
     - electric
     - dragon
@@ -20403,10 +20403,10 @@ MonoBehaviour:
     - raging-bolt
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 17f0d6b8f5bd009499c6d345a2599844, type: 3}
   - id: 1022
     name: iron-boulder
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1022.png
     types:
     - rock
     - psychic
@@ -20417,10 +20417,10 @@ MonoBehaviour:
     - iron-boulder
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: b209d3ef999c5904d8188f7a30575cab, type: 3}
   - id: 1023
     name: iron-crown
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1023.png
     types:
     - steel
     - psychic
@@ -20431,10 +20431,10 @@ MonoBehaviour:
     - iron-crown
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 2b2896c61ca2dd340b294d265a55dd14, type: 3}
   - id: 1024
     name: terapagos
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1024.png
     types:
     - normal
     region: generation-ix
@@ -20444,10 +20444,10 @@ MonoBehaviour:
     - terapagos
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: 6c7db74ee77e34f41bb3c4bdfa93b1c3, type: 3}
   - id: 10276
     name: terapagos-terastal
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10276.png
     types:
     - normal
     region: generation-ix
@@ -20457,10 +20457,10 @@ MonoBehaviour:
     - terapagos
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: b4a713b7146bc2445be2b692ea13169d, type: 3}
   - id: 10277
     name: terapagos-stellar
-    sprites: 
+    sprites: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10277.png
     types:
     - normal
     region: generation-ix
@@ -20470,4 +20470,4 @@ MonoBehaviour:
     - terapagos
     isBaby: 0
     trigger: []
-    img: {fileID: 0}
+    img: {fileID: 21300000, guid: f5e2f54cb8112fc4d8baf16ac4d57bb8, type: 3}

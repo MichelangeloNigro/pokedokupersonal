@@ -19,8 +19,20 @@ public class PokedexEditor : Editor
         {
             AssignSpritesToPokedex(pokedex);
         }
+
+        //if (GUILayout.Button("Update Sprite"))
+        //{
+        //    UpdateSprites(pokedex);
+        //}
     }
 
+    //void UpdateSprites(DatabaseScriptable pokedex)
+    //{
+
+    //    EditorUtility.SetDirty(pokedex);
+    //    AssetDatabase.SaveAssets();
+    //    AssetDatabase.Refresh();
+    //}
     void AssignSpritesToPokedex(DatabaseScriptable pokedex)
     {
         string[] spriteFiles = Directory.GetFiles(spritesPath, "*.png");

@@ -17,7 +17,7 @@ public class pokeApiRequester : Singleton<pokeApiRequester>
         // Check for errors
         if (www.result != UnityWebRequest.Result.Success)
         {
-            Debug.Log("Failed to download image: " + name);
+            Debug.Log("Failed to download image: " + name +" with url: "+ url);
         }
         else
         {
@@ -29,7 +29,9 @@ public class pokeApiRequester : Singleton<pokeApiRequester>
 
             // Save the bytes to a file in the persistent data path
             string filePath = Application.dataPath+"\\Sprites\\Pokemons\\"+ name+".png";
-            File.WriteAllBytes(filePath, bytes);
+            File.WriteAllBytes(filePath, bytes); 
+            Debug.Log("Saved: " + name);
+
 
         }
     }

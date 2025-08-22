@@ -13,6 +13,7 @@ using Unity.VisualScripting;
 
 public class DbManagment : MonoBehaviour
 {
+    public int lastIndex=1025;
     public List<pkmToSave> pkmDatabase = new List<pkmToSave>();
     public DatabaseScriptable pokedex;
     public List<TypeScriptableObject> typeScriptable = new List<TypeScriptableObject>();
@@ -21,6 +22,11 @@ public class DbManagment : MonoBehaviour
 
     private string pathToNames = System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Data\\namesLower.txt";
     private string pathToDB = System.IO.Directory.GetCurrentDirectory() + "\\Assets\\Data\\pkmns.json";
+    [Button("update DB (only during play)")]
+    public void DbUpdate()
+    {
+        StartCoroutine(BuildDBIndex());
+    }
     [Button("update sprites (only during play)")]
     public void spriteUpdate()
     {
@@ -140,6 +146,50 @@ public class DbManagment : MonoBehaviour
         }
 
     }
+    private IEnumerator BuildDBIndex()
+    {
+        
+            // Open the file for reading
+            
+                
+                // Read and process each line using a foreach loop
+                while (pokeApiRequester.Instance.answer!= "HTTP/1.1 404 Not Found")
+                {
+                    lastIndex++;
+                    yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon-species/" + lastIndex));
+                    if(pokeApiRequester.Instance.answer == "HTTP/1.1 404 Not Found")
+                        {
+                            break;
+                        }
+                    PokemonSpecies jsonObject = JsonUtility.FromJson<PokemonSpecies>(pokeApiRequester.Instance.answer);
+                    foreach (var item in jsonObject.varieties)
+                    {
+                        pkmToSave pkmObject = new pkmToSave();
+                        yield return StartCoroutine(pokeApiRequester.Instance.GetRequest("pokemon/" + item.pokemon.name));
+                        pkm pkm = JsonUtility.FromJson<pkm>(pokeApiRequester.Instance.answer);
+                        pkmObject.region = jsonObject.generation.name;
+                        pkmObject.isBaby = jsonObject.is_baby;
+                        pkmObject.leggendary = jsonObject.is_legendary;
+                        pkmObject.mythical = jsonObject.is_mythical;
+                        pkmObject.name = pkm.name;
+                        pkmObject.id = pkm.id;
+                        pkmObject.sprites = pkm.sprites.front_default;
+                        foreach (var type in pkm.types)
+                        {
+                            pkmObject.types.Add(type.type.name);
+                        }
+                        yield return StartCoroutine(pokeApiRequester.Instance.GetRequestFulluri(jsonObject.evolution_chain.url));
+                        chainData chaindat = JsonConvert.DeserializeObject<chainData>(pokeApiRequester.Instance.answer);
+                        pkmObject.evos.Add(chaindat.chain.species.name);
+                        SearchEvolution(chaindat.chain, pkmObject);
+                        pkmDatabase.Add(pkmObject);
+                    }
+        }
+        SavePkmnsToJson(pkmDatabase);
+        LoadPkmnsFromJson();
+
+    }
+
     private IEnumerator FindAnswersCoroutine(string query, System.Action<string> callback)
     {
         yield return StartCoroutine(pokeApiRequester.Instance.GetRequest(query));

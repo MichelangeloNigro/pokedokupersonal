@@ -4043,6 +4043,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b213c3a0171c9c54aba67f5c9d4312d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lastIndex: 1025
   pkmDatabase: []
   pokedex: {fileID: 11400000, guid: 49d65d717b085654fbb270b30accbdb0, type: 2}
   typeScriptable: []

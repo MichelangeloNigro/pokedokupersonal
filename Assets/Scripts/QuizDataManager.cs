@@ -26,7 +26,7 @@ public class QuizDataManager : MonoBehaviour
     public List<int> regionsextracted = new List<int>();
     public List<int> caseExtracted = new List<int>();
     public List<int> possibleQuestion = new List<int>();
-
+    int maxAnswers = 1;
     public List<string> regionsId = new List<string> { "generation-i", "generation-ii", "generation-iii", "generation-iv", "generation-v", "generation-vi", "generation-vii", "generation-viii", "generation-ix" };
     public List<string> regionsName = new List<string> { "Kanto", "Johto", "Hoenn", "Sinnoh", "Unima", "Kalos", "Alola", "Galar", "Paldea" };
     // Start is called before the first frame update
@@ -34,6 +34,8 @@ public class QuizDataManager : MonoBehaviour
     {
         //LoadPkmnsFromJson();
         //linkImg();
+        maxAnswers = (int)OptionsSingleton.Instance.dif;
+      
         if (OptionsSingleton.Instance.kan)
         {
             pkmDatabase.AddRange(pokedex.Pokedex
@@ -579,12 +581,25 @@ public class QuizDataManager : MonoBehaviour
 
 
             item.answers = firstanswers.Intersect(secondanswers).ToList();
-            if (item.answers.Count == 0)
+            if (maxAnswers != 0)
             {
-                correctQuiz = false;
-                regionsextracted.Clear();
+                if (item.answers.Count <= maxAnswers || item.answers.Count >= maxAnswers * 15)
+                {
+                    correctQuiz = false;
+                    regionsextracted.Clear();
 
-                break;
+                    break;
+                }
+            }
+            else
+            {
+                if (item.answers.Count <= 1)
+                {
+                    correctQuiz = false;
+                    regionsextracted.Clear();
+
+                    break;
+                }
             }
             item.hintTxt = "Pokemon: " + hint1 + " and " + hint2;
             correctQuiz = true;

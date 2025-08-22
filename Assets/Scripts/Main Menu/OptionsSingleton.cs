@@ -1,4 +1,5 @@
 
+using TMPro;
 using UnityEngine.UI;
 
 public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
@@ -27,6 +28,9 @@ public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
     public Button easy;
     public Button medium;
     public Button hard;
+    public TMP_Text difdescription;
+    public TMP_Text questiondescription;
+
     public void reset()
     {
         normalized = false;
@@ -86,24 +90,28 @@ public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
         {
             dif = difficulty.random;
             rand.interactable = false;
+            difdescription.text = "La difficolta' sara' scelta randomicamente";
 
         }
         else if (diff == "Easy")
         {
             dif = difficulty.easy;
             easy.interactable = false;
+            difdescription.text = "Le domande avranno almeno 3 risposte ";
 
         }
         else if (diff == "Medium")
         {
             dif = difficulty.medium;
             medium.interactable = false;
+            difdescription.text = "Le domande avranno almeno 2 risposte";
 
         }
         else if (diff == "Hard")
         {
             dif = difficulty.hard;
             hard.interactable = false;
+            difdescription.text = "Le domande avranno almeno 1 risposta";
         }
     }
     public void setBoolkan(bool b)
@@ -165,7 +173,7 @@ public class OptionsSingleton : SingletonDDOl<OptionsSingleton>
 public enum difficulty
 {
     random,
-    easy,
+    hard,
     medium,
-    hard
+    easy
 }

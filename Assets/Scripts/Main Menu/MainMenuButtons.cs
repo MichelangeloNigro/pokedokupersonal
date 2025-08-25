@@ -9,6 +9,7 @@ public class MainMenuButtons : MonoBehaviour
 {
     public GameObject options;
     public GameObject main;
+    public GameObject info;
     public void LoadSudoku()
     {
         //StartCoroutine(GetRequest("https://pokeapi.co/api/v2/pokemon-species/494/"));
@@ -18,6 +19,8 @@ public class MainMenuButtons : MonoBehaviour
     public void loadMain(){
         main.SetActive(true);
         options.SetActive(false);
+        info.SetActive(false);
+
     }
     public void loadOptions()
     {
@@ -28,5 +31,9 @@ public class MainMenuButtons : MonoBehaviour
     {
         Application.Quit();
     }
-
+    public void LoadInfo()
+    {
+        main.SetActive(false);
+        info.SetActive(true);
+    }
 }
